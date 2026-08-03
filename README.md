@@ -21,11 +21,11 @@ The GeoPix framework applies the Pix2Pix conditional GAN to subsurface reservoir
 
 ### Architecture of the GeoPix framework
 
-![Pix2Pix GAN architecture](Figures/Pix2Pix_GAN_architecture.png)
+![Pix2Pix GAN architecture](https://raw.githubusercontent.com/ARhaman/GeoPix/main/Figuers/Pix2Pix%20GAN%20rchitecture.png)
 
 ### Full pipeline: acquisition, annotation, training, evaluation
 
-![GeoPix framework](Figures/Modified_GeoPix_Figure_1.png)
+![GeoPix framework](Figuers/Modified_GeoPix_Figure%201.png)
 
 Preprocessing: images resized to 256×256 and normalized. Data split 70% training / 15% validation / 15% testing.
 
@@ -44,15 +44,15 @@ PA = pixel accuracy, mPA = mean pixel accuracy, mIoU = mean intersection over un
 
 Porosity → Facies and Facies → Sw reach high overall accuracy, but the gap between PA and mPA across all four tasks reflects class imbalance: performance on dominant classes is considerably stronger than on rare ones. Facies → Porosity is the most balanced task and the hardest overall.
 
-![Example predictions](Examples_of_Results/example_prediction.png)
-
-*Predicted property maps compared against ground truth.*
+<!-- Add one example-output figure here. Open the Examples_of_Results/ folder,
+     copy the exact filename, and use: ![Example predictions](Examples_of_Results/EXACT_FILENAME.png)
+     Replace spaces in the filename with %20. -->
 
 ## Repository structure
 
 ```
 GeoPix/
-├── Figures/                 # Architecture and framework figures
+├── Figuers/                 # Architecture and framework figures (name is misspelled)
 ├── Examples_of_Results/     # Example output images
 ├── model/                   # Model architecture files
 ├── data/                    # Training and testing datasets
@@ -124,7 +124,10 @@ Abdulrahman Al-Fakih — College of Petroleum Engineering and Geosciences, KFUPM
 
 <!--
 Checklist before committing — delete this block after:
-1. Rename the Figuers/ folder to Figures/ (Settings is not needed; use the web UI or `git mv`).
+1. Image paths use the CURRENT folder name (Figuers/) and the current filenames,
+   including the 'rchitecture' typo. They render as-is. If you rename the folder
+   or the files, update lines 24, 28 and the structure block together, or the
+   figures will break again.
 2. Confirm the two image filenames match exactly, including underscores vs spaces.
 3. Two [TODO] markers remain: the Data paragraph and the repo-structure /
    How-to-run verification. Fill or delete both. A missing section beats a false one.
