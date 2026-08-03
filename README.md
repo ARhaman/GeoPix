@@ -31,13 +31,18 @@ Preprocessing: images resized to 256×256 and normalized. Data split 70% trainin
 
 ## Results
 
-[TODO — replace with your measured values. Delete any metric you did not compute.]
+Best result for each property-to-property translation task:
 
-| Task | SSIM | IoU | mIoU | Pixel Accuracy |
+| Task | PA | mPA | mIoU | FWIoU |
 |---|---|---|---|---|
-| Facies → Porosity | | | | |
-| Facies → Permeability | | | | |
-| Porosity → Facies | | | | |
+| Facies → Porosity | 0.58 | 0.58 | 0.39 | 0.41 |
+| Porosity → Facies | **0.94** | 0.40 | 0.34 | **0.91** |
+| Facies → Permeability | 0.70 | 0.47 | 0.36 | 0.56 |
+| Facies → Sw | **0.98** | 0.33 | 0.33 | **0.97** |
+
+PA = pixel accuracy, mPA = mean pixel accuracy, mIoU = mean intersection over union, FWIoU = frequency-weighted IoU.
+
+Porosity → Facies and Facies → Sw reach high overall accuracy, but the gap between PA and mPA across all four tasks reflects class imbalance: performance on dominant classes is considerably stronger than on rare ones. Facies → Porosity is the most balanced task and the hardest overall.
 
 ![Example predictions](Examples_of_Results/example_prediction.png)
 
@@ -89,7 +94,7 @@ python generate.py --input facies_image.png --output predicted_property.png
 
 ## How to cite
 
-[TODO — confirm this is the correct associated publication, then keep this section. If GeoPix is unpublished, replace with a note that a paper is in preparation.]
+If you use this code, please cite:
 
 > Al-Fakih, A., Koeshidayatullah, A., Saraih, N. A., Mukerji, T., Kanfar, R., Alali, A., & Kaka, S. I. (2026).
 > Pix2Geomodel: A next-generation reservoir geomodeling with property-to-property translation.
@@ -121,7 +126,10 @@ Abdulrahman Al-Fakih — College of Petroleum Engineering and Geosciences, KFUPM
 Checklist before committing — delete this block after:
 1. Rename the Figuers/ folder to Figures/ (Settings is not needed; use the web UI or `git mv`).
 2. Confirm the two image filenames match exactly, including underscores vs spaces.
-3. Fill or delete every [TODO] above. A missing section beats a false one.
+3. Two [TODO] markers remain: the Data paragraph and the repo-structure /
+   How-to-run verification. Fill or delete both. A missing section beats a false one.
+4. Metrics are from Table 5 of the published paper — check them against the
+   final version before committing.
 4. Replace [your KFUPM email]. Do not restore the phone number or personal Gmail.
 5. Add LICENSE (MIT) if not present.
 6. Set the repo description and topics: gan, pix2pix, reservoir-characterization,
