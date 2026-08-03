@@ -1,75 +1,130 @@
-# GeoPix Framework for Subsurface Reservoir Characterization
+# GeoPix: Facies-to-Property Translation for Subsurface Reservoir Characterization
+
+Generative adversarial networks (Pix2Pix) that translate geological facies images into high-resolution porosity and permeability maps.
+
+<!-- Add once you confirm the notebook path:
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ARhaman/GeoPix/blob/main/NOTEBOOK.ipynb)
+-->
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ## Overview
-The **GeoPix Framework** leverages Generative Adversarial Networks (GANs), specifically the Pix2Pix model, to generate high-resolution property maps such as porosity and permeability from facies images. This model is designed to improve subsurface reservoir characterization by providing more accurate predictions of rock properties.
 
-## Network Architecture
+The GeoPix framework applies the Pix2Pix conditional GAN to subsurface reservoir characterization, generating property maps such as porosity and permeability directly from facies images. The goal is faster, higher-resolution property prediction than conventional geostatistical workflows allow.
 
-### Generator
-- A **U-Net-based architecture** designed to generate property maps (e.g., porosity, permeability) from facies input images.
-- The U-Net structure allows for high-quality image-to-image translation by combining convolutional layers with skip connections.
+**Data:** [TODO — state the source: Petrel-derived models, number of samples, grid dimensions, and whether the data can be shared. If it cannot be redistributed, say so explicitly and describe how to obtain equivalent data.]
 
-### Discriminator
-- A **PatchGAN-based convolutional network** is used to evaluate the realism of the generated property maps.
-- It operates on image patches to ensure that both global structure and local texture are realistic.
+## Network architecture
 
----
+**Generator** — A U-Net-based encoder-decoder that maps facies input images to property maps. Skip connections between corresponding encoder and decoder layers preserve spatial detail that a plain bottleneck would discard.
 
-### **Architecture of the GeoPix Framework**
+**Discriminator** — A PatchGAN convolutional network that evaluates realism at the patch level rather than judging the whole image at once, which enforces both global structure and local texture.
 
-![Pix2Pix GAN Architecture](https://raw.githubusercontent.com/ARhaman/GeoPix/main/Figuers/Pix2Pix%20GAN%20rchitecture.png)
+### Architecture of the GeoPix framework
 
----
+![Pix2Pix GAN architecture](Figures/Pix2Pix_GAN_architecture.png)
 
-### **High-level Architecture of the Proposed GeoPix Framework for Subsurface Reservoir Characterization**
+### Full pipeline: acquisition, annotation, training, evaluation
 
-![GeoPix Framework](Figuers/Modified_GeoPix_Figure%201.png)
+![GeoPix framework](Figures/Modified_GeoPix_Figure_1.png)
 
+Preprocessing: images resized to 256×256 and normalized. Data split 70% training / 15% validation / 15% testing.
 
----
+## Results
 
-## Key Features
-- **Data-Driven Modeling**: Utilizes machine learning models to predict rock properties directly from geological facies data.
-- **Robust Performance**: The combination of U-Net and PatchGAN improves the generation of high-resolution, geologically plausible property maps.
-- **Application in Reservoir Characterization**: The model facilitates a deeper understanding of subsurface formations, which is crucial for hydrocarbon exploration and production.
+[TODO — replace with your measured values. Delete any metric you did not compute.]
 
-## Repository Structure
+| Task | SSIM | IoU | mIoU | Pixel Accuracy |
+|---|---|---|---|---|
+| Facies → Porosity | | | | |
+| Facies → Permeability | | | | |
+| Porosity → Facies | | | | |
 
-```bash
+![Example predictions](Examples_of_Results/example_prediction.png)
+
+*Predicted property maps compared against ground truth.*
+
+## Repository structure
+
+```
 GeoPix/
-├── Figures/                 # Contains architecture and framework images
+├── Figures/                 # Architecture and framework figures
 ├── Examples_of_Results/     # Example output images
-├── model/                   # GAN model architecture files
+├── model/                   # Model architecture files
 ├── data/                    # Training and testing datasets
-├── README.md                # Project overview and documentation
-└── requirements.txt         # Python dependencies
+├── docs/                    # Supplementary guidance materials
+├── requirements.txt         # Python dependencies
+└── README.md
 ```
 
+[TODO — verify every entry above exists at the repo root. Delete any that does not.]
 
-## How to Run
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/ARhaman/GeoPix.git
-   cd GeoPix
-2. Install the dependencies:
-bash
-Copy code
+## How to run
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/ARhaman/GeoPix.git
+cd GeoPix
+```
+
+**2. Install dependencies**
+
+```bash
 pip install -r requirements.txt
-3. Train the model:
-bash
-Copy code
+```
+
+**3. Train the model**
+
+```bash
 python train.py --dataset your_dataset --epochs 100
-4. Generate predictions:
-bash
-Copy code
+```
+
+**4. Generate predictions**
+
+```bash
 python generate.py --input facies_image.png --output predicted_property.png
-Contact
-For any questions or collaboration inquiries, please contact:
+```
 
-Abdulrahman Al-Fakih
-Ph.D. Researcher | Geophysics
-King Fahd University of Petroleum and Minerals (KFUPM)
-📞 +966 500916367
-📧 alja2014ser@gmail.com
+[TODO — confirm `train.py` and `generate.py` exist. If the workflow runs through Jupyter notebooks instead, replace steps 3 and 4 with the notebook names and the order to run them.]
 
+## How to cite
 
+[TODO — confirm this is the correct associated publication, then keep this section. If GeoPix is unpublished, replace with a note that a paper is in preparation.]
+
+> Al-Fakih, A., Koeshidayatullah, A., Saraih, N. A., Mukerji, T., Kanfar, R., Alali, A., & Kaka, S. I. (2026).
+> Pix2Geomodel: A next-generation reservoir geomodeling with property-to-property translation.
+> *Geoenergy Science and Engineering*, 258, 214342.
+> https://doi.org/10.1016/j.geoen.2025.214342
+
+```bibtex
+@article{alfakih2026pix2geomodel,
+  title   = {Pix2Geomodel: A next-generation reservoir geomodeling with property-to-property translation},
+  author  = {Al-Fakih, Abdulrahman and Koeshidayatullah, Ardiansyah and Saraih, Noaman A. and Mukerji, Tapan and Kanfar, Rayan and Alali, Abdullah and Kaka, SanLinn I.},
+  journal = {Geoenergy Science and Engineering},
+  volume  = {258},
+  pages   = {214342},
+  year    = {2026},
+  doi     = {10.1016/j.geoen.2025.214342}
+}
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+## Contact
+
+Abdulrahman Al-Fakih — College of Petroleum Engineering and Geosciences, KFUPM
+[your KFUPM email] · [ORCID](https://orcid.org/0000-0001-7583-768X) · [Google Scholar](https://scholar.google.com/citations?user=39TVhfcAAAAJ&hl=en)
+
+<!--
+Checklist before committing — delete this block after:
+1. Rename the Figuers/ folder to Figures/ (Settings is not needed; use the web UI or `git mv`).
+2. Confirm the two image filenames match exactly, including underscores vs spaces.
+3. Fill or delete every [TODO] above. A missing section beats a false one.
+4. Replace [your KFUPM email]. Do not restore the phone number or personal Gmail.
+5. Add LICENSE (MIT) if not present.
+6. Set the repo description and topics: gan, pix2pix, reservoir-characterization,
+   geomodeling, petrophysics, deep-learning, geoscience.
+7. Publish a release from your existing tag.
+-->
